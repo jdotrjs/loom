@@ -104,6 +104,11 @@ func doRequest[TIn any, TOut any](
 	}
 	defer recordRequest(beginTime, req.Context(), resp)
 
+	for cName, c := range resp.Cookies {
+		c.Name = cName
+		http.SetCookie(w, c)
+	}
+
 	if resp.IsRedirect() {
 		http.Redirect(w, req, resp.redirectTarget, resp.Code)
 		return

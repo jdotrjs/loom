@@ -21,6 +21,34 @@ type AnyResponse interface {
 	Err() error
 }
 
+/*
+TODO[loom-feat]: WIP: replace the existing response klude
+
+type Response2[T any] struct {
+	tml      *TemplatedResponse[T]
+	value    *ValuedResponse[T]
+	redirect *RedirectResponse
+	stream   *StreamResponse[T]
+}
+
+type TemplatedResponse[T any] struct {
+	tmpl *template.Template
+	data T
+}
+
+type ValuedResponse[T any] struct {
+	Status int
+}
+
+type RedirectResponse struct {
+	Status int
+	dest   string
+}
+
+type StreamResponse[T any] struct {
+}
+*/
+
 // Response describes the output of a loom Endpoint. It contains enough
 // information to render the response to the client and allows header
 // manipulation, redirection, and SSE streaming through
@@ -43,6 +71,10 @@ type Response[T any] struct {
 	// An error that will be used to extract an error message; by convention
 	// this is not set for success but will always be rendered if present
 	err error
+
+	// Cookies contains cookis that will be set when sending the request; the name
+	// used in the map will preempt the name on the cookie itself if they differ
+	Cookies map[string]*http.Cookie
 
 	// if the response is a redirect this will be set and short circuit response
 	// encoding to use http.Redirect
