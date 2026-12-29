@@ -4,6 +4,7 @@ go 1.27.3
 
 require (
 	github.com/bytedance/go-tagexpr/v2 v2.9.11
+	github.com/gorilla/securecookie v1.1.2
 	github.com/jdotrjs/nonstdlib v0.0.0-20261224020102-2a49e42ca1f6
 	github.com/pkg/errors v0.9.1
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
@@ -20,7 +21,6 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/golang/protobuf v1.5.0 // indirect
-	github.com/gorilla/securecookie v1.1.2 // indirect
 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
 	github.com/nyaruka/phonenumbers v1.0.55 // indirect
 	github.com/tidwall/match v1.1.1 // indirect
