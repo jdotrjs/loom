@@ -151,7 +151,7 @@ func (r Response[T]) Render(ctx context.Context) ([]byte, error) {
 		if expose, _ := ctxExposeErrors.Get(ctx); expose {
 			errMsg = r.err.Error()
 		} else {
-			errMsg = "Unknown error handling request."
+			errMsg = r.defaultErrMsg()
 		}
 		if initCompleted {
 			log.Error("API request error", "status", r.Status(), "err", r.err, "user_visible_msg", errMsg)
@@ -173,6 +173,21 @@ func (r Response[T]) Render(ctx context.Context) ([]byte, error) {
 		content["result"] = r.result
 	}
 	return json.Marshal(content)
+}
+
+func (r Response[T]) defaultErrMsg() string {
+	st := r.Status()
+	switch {
+	case st == 401 || st == 403:
+		return "Access not allowed"
+	case st == 404:
+		return "Requested resource not found"
+	case st >= 400 && st < 500:
+		return "Bad request"
+	case st >= 500:
+		return "Internal server error"
+	}
+	return "Unknown error handling request."
 }
 
 // WriteNativeResponse constructs Response-compatible JSON output when we need to
